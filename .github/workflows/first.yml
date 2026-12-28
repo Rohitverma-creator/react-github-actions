@@ -1,4 +1,3 @@
-
 name: "first workflow"
 
 on:
@@ -46,7 +45,7 @@ jobs:
         run: npm run test -- --run
 
   build-job:
-  needs: [lint-job, test-job]
+    needs: [lint-job, test-job]
     runs-on: ubuntu-latest
 
     steps:
