@@ -1,11 +1,13 @@
+
 name: "first workflow"
 
 on:
   push:
   pull_request:
 
-lint-jobs:
-  first-job:
+jobs:
+
+  lint-job:
     runs-on: ubuntu-latest
 
     steps:
@@ -24,14 +26,7 @@ lint-jobs:
       - name: run ESLint in app
         run: npm run lint
 
-    
-
-on:
-  push:
-  pull_request:
-
-test-jobs:
-  first-job:
+  test-job:
     runs-on: ubuntu-latest
 
     steps:
@@ -46,17 +41,11 @@ test-jobs:
 
       - name: install dependency
         run: npm ci
+
       - name: run tests
-        run: npm run test
+        run: npm run test -- --run
 
-        name: "first workflow"
-
-on:
-  push:
-  pull_request:
-
-jobs:
-  first-job:
+  build-job:
     runs-on: ubuntu-latest
 
     steps:
@@ -75,11 +64,9 @@ jobs:
       - name: make react build
         run: npm run build
 
-    -name: create artifact
-    uses: actions/upload-artifact@v4
-    with:
-         name: react-build
-         path: /dist
-         retention-days: 7
-
-     
+      - name: create artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: react-build
+          path: dist/
+          retention-days: 7
